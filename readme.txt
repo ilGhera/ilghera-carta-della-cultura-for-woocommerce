@@ -71,7 +71,7 @@ This plugin sends data to an external service, like the categories and the price
 == Changelog ==
 
 = 1.0.1 =
-Data di rilascio: 13 Agosto, 2026
+Data di rilascio: 14 Agosto, 2026
 
     * Correzione bug: correggi format publiccode.yml (CdC) per validazione standard
     * Correzione bug: aggiungi organisation field al publiccode.yml (CdC)
