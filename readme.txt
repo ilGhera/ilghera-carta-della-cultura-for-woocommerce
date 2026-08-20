@@ -4,7 +4,7 @@ Tags: woocommerce, carta della cultura, payment gateway, bonus cultura, checkout
 Version: 1.0.1
 Stable tag: 1.0.1
 Requires at least: 5.0
-Tested up to: 7.0
+Tested up to: 7.1
 WC tested up to: 11.0.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
