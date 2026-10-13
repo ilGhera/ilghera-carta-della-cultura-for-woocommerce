@@ -70,7 +70,8 @@ class WCCDC {
 
 		$sandbox   = get_option( 'wccdc-sandbox' );
 
-        if ( $sandbox || ( wccdc_admin::get_the_file( '.pem' ) && get_option( 'wccdc-cert-activation' ) ) ) {
+		/* Senza estensione SOAP il buono non può essere verificato, il metodo di pagamento non viene mostrato */
+		if ( class_exists( 'SoapClient' ) && ( $sandbox || ( wccdc_admin::get_the_file( '.pem' ) && get_option( 'wccdc-cert-activation' ) ) ) ) {
 
             $methods[] = 'WCCDC_Gateway';
 
