@@ -5,8 +5,8 @@
  * Description: Abilita in WooCommerce il pagamento con Carta della Cultura prevista dallo stato Italiano.
  * Author: ilGhera
  * Author URI: https://ilghera.com
- * Version: 1.0.6
- * Stable tag: 1.0.6
+ * Version: 1.0.7
+ * Stable tag: 1.0.7
  * Requires at least: 4.0
  * Tested up to: 7.1
  * WC tested up to: 11.2.1
@@ -36,7 +36,7 @@ function wccdc_premium_activation() {
 	define( 'WCCDC_URI', plugin_dir_url( __FILE__ ) );
 	define( 'WCCDC_INCLUDES', WCCDC_DIR . 'includes/' );
 	define( 'WCCDC_INCLUDES_URI', WCCDC_URI . 'includes/' );
-	define( 'WCCDC_VERSION', '1.0.6' );
+	define( 'WCCDC_VERSION', '1.0.7' );
 
 	/*Main directory di upload*/
 	$wp_upload_dir = wp_upload_dir();
