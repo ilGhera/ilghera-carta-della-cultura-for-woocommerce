@@ -243,9 +243,14 @@ class WCCDC_Admin {
 			$locality_name            = isset( $_POST['localityName'] ) ? sanitize_text_field( wp_unslash( $_POST['localityName'] ) ) : '';
 			$organization_name        = isset( $_POST['organizationName'] ) ? sanitize_text_field( wp_unslash( $_POST['organizationName'] ) ) : '';
 			$organizational_unit_name = isset( $_POST['organizationalUnitName'] ) ? sanitize_text_field( wp_unslash( $_POST['organizationalUnitName'] ) ) : '';
-			$common_name              = isset( $_POST['commonName'] ) ? sanitize_text_field( wp_unslash( $_POST['commonName'] ) ) : '';
-			$email_address            = isset( $_POST['emailAddress'] ) ? sanitize_text_field( wp_unslash( $_POST['emailAddress'] ) ) : '';
+			$common_name              = isset( $_POST['commonName'] ) ? strtoupper( preg_replace( '/\s+/', '', sanitize_text_field( wp_unslash( $_POST['commonName'] ) ) ) ) : '';
 			$wccdc_password            = isset( $_POST['wccdc-password'] ) ? sanitize_text_field( wp_unslash( $_POST['wccdc-password'] ) ) : '';
+
+			/*Il codice fiscale dell'esercente deve essere valido: il portale lo legge dal nome del file*/
+			if ( ! preg_match( '/^(\d{11}|[A-Z0-9]{16})$/', $common_name ) ) {
+				add_action( 'admin_notices', array( $this, 'invalid_merchant_tax_code' ) );
+				return;
+			}
 
 			/*Salvo passw nel db*/
 			if ( $wccdc_password ) {
@@ -259,7 +264,6 @@ class WCCDC_Admin {
 				'organizationName'       => $organization_name,
 				'organizationalUnitName' => $organizational_unit_name,
 				'commonName'             => $common_name,
-				'emailAddress'           => $email_address,
 			);
 
 			/*Genera la private key*/
@@ -306,7 +310,7 @@ class WCCDC_Admin {
 				header( 'Content-Description: File Transfer' );
 				header( 'Content-Type: application/octet-stream' );
 				header( 'Content-Transfer-Encoding: binary' );
-				header( 'Content-disposition: attachment; filename="' . basename( $cert_req_url ) . '"' );
+				header( 'Content-disposition: attachment; filename="' . $common_name . '.der"' );
 				header( 'Expires: 0' );
 				header( 'Cache-Control: must-revalidate' );
 				header( 'Pragma: public' );
@@ -640,6 +644,7 @@ class WCCDC_Admin {
 			/*Genera richiesta certificato .der*/
             echo '<h3>' . esc_html__( 'Richiedi un certificato', 'ilghera-carta-della-cultura-for-woocommerce' ) . wp_kses_post( $this->get_go_premium() ) . '</h3>';
 			echo '<p class="description">' . esc_html__( 'Con questo strumento puoi generare un file .der necessario per richiedere il tuo certificato su Carta della Cultura.', 'ilghera-carta-della-cultura-for-woocommerce' ) . '</p>';
+			echo '<p class="description">' . esc_html__( 'Il file .der scaricato ha già come nome il codice fiscale dell\'esercente: caricalo sul portale così com\'è, senza rinominarlo.', 'ilghera-carta-della-cultura-for-woocommerce' ) . '</p>';
 
 			echo '<form id="generate-certificate-request" method="post" class="one-of" enctype="multipart/form-data" action="">';
 				echo '<table class="form-table wccdc-table">';
@@ -674,15 +679,10 @@ class WCCDC_Admin {
 						echo '</td>';
 					echo '</tr>';
 
-					echo '<th scope="row">' . esc_html__( 'Nome', 'ilghera-carta-della-cultura-for-woocommerce' ) . '</th>';
+					echo '<th scope="row">' . esc_html__( 'Codice fiscale dell\'esercente', 'ilghera-carta-della-cultura-for-woocommerce' ) . '</th>';
 						echo '<td>';
-							echo '<input type="text" name="commonName" placeholder="Es. Franco Bianchi" disabled>';
-						echo '</td>';
-					echo '</tr>';
-
-					echo '<th scope="row">' . esc_html__( 'Email', 'ilghera-carta-della-cultura-for-woocommerce' ) . '</th>';
-						echo '<td>';
-							echo '<input type="email" name="emailAddress" placeholder="Es. franco.bianchi@taldeitali.it" disabled>';
+							echo '<input type="text" name="commonName" placeholder="Es. 01234567890" pattern="(\d{11}|[A-Za-z0-9]{16})" disabled>';
+							echo '<p class="description">' . esc_html__( 'Lo stesso codice fiscale con cui l\'esercente è registrato sul portale. Per le società di solito coincide con la partita IVA, per le ditte individuali è il codice fiscale del titolare.', 'ilghera-carta-della-cultura-for-woocommerce' ) . '</p>';
 						echo '</td>';
 					echo '</tr>';
 
@@ -1078,6 +1078,21 @@ class WCCDC_Admin {
 			customOption: '<?php echo esc_js( __( 'Inserisci manualmente', 'ilghera-carta-della-cultura-for-woocommerce' ) ); ?>'
 		};
 		</script>
+		<?php
+
+	}
+
+	/**
+	 * Messaggio di errore per codice fiscale dell'esercente non valido
+	 *
+	 * @return void
+	 */
+	public function invalid_merchant_tax_code() {
+
+		?>
+		<div class="notice notice-error">
+			<p><?php esc_html_e( 'ATTENZIONE! Il codice fiscale dell\'esercente non è valido: deve avere 11 cifre oppure 16 caratteri alfanumerici. Nessun file è stato generato.', 'ilghera-carta-della-cultura-for-woocommerce' ); ?></p>
+		</div>
 		<?php
 
 	}
