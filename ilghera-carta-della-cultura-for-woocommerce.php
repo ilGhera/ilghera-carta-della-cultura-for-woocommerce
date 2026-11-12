@@ -9,7 +9,7 @@
  * Stable tag: 1.0.8
  * Requires at least: 4.0
  * Tested up to: 7.1
- * WC tested up to: 11.2.2
+ * WC tested up to: 11.3.0
  * Text Domain: ilghera-carta-della-cultura-for-woocommerce
  * Domain Path: /languages
  * Requires Plugins: woocommerce
