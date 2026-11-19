@@ -73,7 +73,7 @@ This plugin sends data to an external service, like the categories and the price
 = 1.0.10 =
 Data di rilascio: 19 Novembre, 2026
 
-    * Correzione bug: barra laterale del free, iframe dedicato alla versione free
+    * Correzione bug: barra laterale dedicata alla versione free
     * Correzione bug: link al premium nella lingua dell'utente, con tracciamento
 
 = 1.0.9 =
