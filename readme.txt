@@ -73,80 +73,80 @@ This plugin sends data to an external service, like the categories and the price
 = 1.0.11 =
 Data di rilascio: 26 Novembre, 2026
 
-    * Compatibilità: WooCommerce 11.3.1
+* Compatibilità: WooCommerce 11.3.1
 
 = 1.0.10 =
 Data di rilascio: 19 Novembre, 2026
 
-    * Correzione bug: barra laterale dedicata alla versione free
-    * Correzione bug: link al premium nella lingua dell'utente, con tracciamento
+* Correzione bug: barra laterale dedicata alla versione free
+* Correzione bug: link al premium nella lingua dell'utente, con tracciamento
 
 = 1.0.9 =
 Data di rilascio: 12 Novembre, 2026
 
-    * Compatibilità: WooCommerce 11.3.0
+* Compatibilità: WooCommerce 11.3.0
 
 = 1.0.8 =
 Data di rilascio: 5 Novembre, 2026
 
-    * Compatibilità: WooCommerce 11.2.2
+* Compatibilità: WooCommerce 11.2.2
 
 = 1.0.7 =
 Data di rilascio: 29 Ottobre, 2026
 
-    * Correzione bug: rimossa dal free la generazione della richiesta e del certificato (funzionalità premium)
-    * Correzione bug: il file .der scaricato si chiama come il codice fiscale dell'esercente
+* Correzione bug: rimossa dal free la generazione della richiesta e del certificato (funzionalità premium)
+* Correzione bug: il file .der scaricato si chiama come il codice fiscale dell'esercente
 
 = 1.0.6 =
 Data di rilascio: 15 Ottobre, 2026
 
-    * Compatibilità: WooCommerce 11.2.1
-    * Correzione bug: niente fatal se manca l'estensione PHP SOAP
+* Compatibilità: WooCommerce 11.2.1
+* Correzione bug: niente fatal se manca l'estensione PHP SOAP
 
 = 1.0.5 =
 Data di rilascio: 8 Ottobre, 2026
 
-    * Compatibilità: WooCommerce 11.2.0
+* Compatibilità: WooCommerce 11.2.0
 
 = 1.0.4 =
 Data di rilascio: 24 Settembre, 2026
 
-    * Compatibilità: WooCommerce 11.1.2
+* Compatibilità: WooCommerce 11.1.2
 
 = 1.0.3 =
 Data di rilascio: 10 Settembre, 2026
 
-    * Compatibilità: WooCommerce 11.1.0
+* Compatibilità: WooCommerce 11.1.0
 
 = 1.0.2 =
 Data di rilascio: 20 Agosto, 2026
 
-    * Compatibilità: WordPress 7.1
+* Compatibilità: WordPress 7.1
 
 = 1.0.1 =
 Data di rilascio: 14 Agosto, 2026
 
-    * Correzione bug: correggi format publiccode.yml (CdC) per validazione standard
-    * Correzione bug: aggiungi organisation field al publiccode.yml (CdC)
+* Correzione bug: correggi format publiccode.yml (CdC) per validazione standard
+* Correzione bug: aggiungi organisation field al publiccode.yml (CdC)
 
 = 1.0.0 =
 Data di rilascio: 28 Gennaio, 2026
 
-    * Corretto: Allineamento recupero ISBN tra validazione carrello e elaborazione ordine
-    * Corretto: Controllo ISBN ora sempre attivo per conformità CdC
-    * Corretto: Email area test aggiornata (cartadellacultura@sogei.it)
-    * Migliorato: Anteprima controlli ISBN personalizzati per mostrare funzionalità premium
-    * Rimosso: Log di debug non necessari
+* Corretto: Allineamento recupero ISBN tra validazione carrello e elaborazione ordine
+* Corretto: Controllo ISBN ora sempre attivo per conformità CdC
+* Corretto: Email area test aggiornata (cartadellacultura@sogei.it)
+* Migliorato: Anteprima controlli ISBN personalizzati per mostrare funzionalità premium
+* Rimosso: Log di debug non necessari
 
 = 0.9.1 =
 Data di rilascio: 22 Gennaio, 2026
 
-    * Corretto: Errori rilevati da wp.org plugin check
-    * Corretto: Gestione esclusione categorie duplicate
-    * Migliorato: Testi e traduzioni per coerenza con il servizio Carta della Cultura
-    * Aggiornato: Certificato demo
+* Corretto: Errori rilevati da wp.org plugin check
+* Corretto: Gestione esclusione categorie duplicate
+* Migliorato: Testi e traduzioni per coerenza con il servizio Carta della Cultura
+* Aggiornato: Certificato demo
 
 = 0.9.0 =
 Data di rilascio: 14 Ottobre, 2025
 
-    * Prima release.
+* Prima release.
